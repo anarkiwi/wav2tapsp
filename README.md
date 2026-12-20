@@ -122,6 +122,6 @@ program. The same round trip runs for every fast-loader format above.
 ## Layout
 
 - [`src/wav2tapsp/convert.py`](src/wav2tapsp/convert.py) — the WAV → TAP converter (the tool).
-- [`src/wav2tapsp/c64tape.py`](src/wav2tapsp/c64tape.py) — standard ROM tape codec, PRG/BASIC helpers, WAV synthesis.
+- [`src/wav2tapsp/c64tape.py`](src/wav2tapsp/c64tape.py) — vagrant-moses KERNAL tape adapter, PRG/BASIC helpers, WAV synthesis.
 - [`src/wav2tapsp/formats.py`](src/wav2tapsp/formats.py) — fast/turbo loader registry and codec.
 - [`src/wav2tapsp/analysis.py`](src/wav2tapsp/analysis.py) — first-principles sample-rate/resolution bounds.
