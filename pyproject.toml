@@ -20,13 +20,14 @@ classifiers = [
     "Topic :: System :: Emulators",
 ]
 dependencies = [
+    "vagrant-moses>=0.50.0",
     "numpy",
     "pandas",
     "scipy",
 ]
 
 [project.optional-dependencies]
-test = ["pytest", "pytest-xdist", "pytest-timeout"]
+test = ["pytest", "pytest-xdist", "pytest-timeout", "pysayme"]
 
 [project.scripts]
 wav2tapsp = "wav2tapsp.cli:main"
