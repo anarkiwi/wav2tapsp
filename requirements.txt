@@ -1,4 +1,0 @@
-pandas
-numpy
-scipy
-vagrant-moses>=0.50.0
