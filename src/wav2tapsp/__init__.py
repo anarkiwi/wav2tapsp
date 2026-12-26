@@ -1,22 +1,29 @@
-# Copyright 2022 Josh Bailey (josh@vandervecken.com)
+"""wav2tapsp: cassette recordings to C64 TAP images, by vagrant_moses.tapeaudio."""
 
-"""wav2tapsp: convert WAV recordings of C64 cassette tapes into TAP files."""
+import numpy as np
+from vagrant_moses import tapeaudio
+from vagrant_moses.tape import C64, CLOCKS
 
-from wav2tapsp.convert import (
-    DEFAULT_CPUFREQ,
-    pulses_to_tap,
-    read_wav_to_tap,
-    wav_to_pulses,
-    wav_to_tap,
-)
+__version__ = "0.3.0"
 
-__version__ = '0.2.0'
+PAL_CPUFREQ, NTSC_CPUFREQ = CLOCKS[C64]
+DEFAULT_CPUFREQ = PAL_CPUFREQ
 
-__all__ = [
-    'DEFAULT_CPUFREQ',
-    'pulses_to_tap',
-    'read_wav_to_tap',
-    'wav_to_pulses',
-    'wav_to_tap',
-    '__version__',
-]
+
+def _to_tap(pulses, cpufreq):
+    return tapeaudio.to_tap(pulses, video=int(cpufreq == NTSC_CPUFREQ))
+
+
+def wav_to_tap(x, sr, cpufreq=DEFAULT_CPUFREQ):
+    """PCM samples (frames, or frames by channels) as the bytes of a .tap file."""
+    x = np.asarray(x)
+    mono = x if x.ndim == 1 else x.mean(axis=1)
+    return _to_tap(tapeaudio.pulses(mono, sr, cpufreq), cpufreq)
+
+
+def read_wav_to_tap(wavfile, cpufreq=DEFAULT_CPUFREQ):
+    """The sound file ``wavfile`` as the bytes of a .tap file."""
+    return _to_tap(tapeaudio.read_audio(wavfile, cpufreq), cpufreq)
+
+
+__all__ = ["DEFAULT_CPUFREQ", "read_wav_to_tap", "wav_to_tap"]

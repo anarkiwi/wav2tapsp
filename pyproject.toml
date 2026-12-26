@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "wav2tapsp"
-version = "0.2.0"
+version = "0.3.0"
 description = "Convert WAV recordings of Commodore 64 cassette tapes into emulator-readable TAP files."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -20,14 +20,12 @@ classifiers = [
     "Topic :: System :: Emulators",
 ]
 dependencies = [
-    "vagrant-moses>=0.50.0",
+    "vagrant-moses[audio]>=0.66.0",
     "numpy",
-    "pandas",
-    "scipy",
 ]
 
 [project.optional-dependencies]
-test = ["pytest", "pytest-xdist", "pytest-timeout", "pysayme"]
+test = ["pytest", "pytest-cov", "pytest-xdist", "pytest-timeout", "pysayme"]
 
 [project.scripts]
 wav2tapsp = "wav2tapsp.cli:main"

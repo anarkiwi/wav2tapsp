@@ -1,26 +1,25 @@
-# Copyright 2022 Josh Bailey (josh@vandervecken.com)
-
-"""Command-line entry point for wav2tapsp."""
+"""The wav2tapsp command: ``vagrant-moses tape convert`` with wav2tapsp's options."""
 
 import argparse
 
-from wav2tapsp.convert import DEFAULT_CPUFREQ, read_wav_to_tap
+from vagrant_moses import cli
+
+from wav2tapsp import DEFAULT_CPUFREQ, NTSC_CPUFREQ
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='Convert WAV file into a C64 .tap file')
-    parser.add_argument('wavfile', help='input WAV file')
-    parser.add_argument('--cpufreq', default=int(DEFAULT_CPUFREQ), type=int, help='CPU frequency in Hz')
+    """Convert a recording to a .tap file beside it."""
+    parser = argparse.ArgumentParser(
+        prog="wav2tapsp", description="Convert WAV file into a C64 .tap file"
+    )
+    parser.add_argument("wavfile", help="input WAV file")
+    parser.add_argument(
+        "--cpufreq",
+        type=int,
+        default=DEFAULT_CPUFREQ,
+        choices=(DEFAULT_CPUFREQ, NTSC_CPUFREQ),
+        help="CPU frequency in Hz: PAL (default) or NTSC",
+    )
     args = parser.parse_args(argv)
-
-    tap = read_wav_to_tap(args.wavfile, args.cpufreq)
-
-    outfile = args.wavfile.replace('.wav', '.tap')
-    assert args.wavfile != outfile
-
-    with open(outfile, 'wb') as f:
-        f.write(tap)
-
-
-if __name__ == '__main__':
-    main()
+    ntsc = ["--ntsc"] if args.cpufreq == NTSC_CPUFREQ else []
+    return cli.main(["tape", "convert", *ntsc, "--", args.wavfile])
