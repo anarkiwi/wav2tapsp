@@ -28,8 +28,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[test]"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ matrix.python-version }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: pysayme-${{ runner.os }}-${{ matrix.python-version }}-
       - name: Check for duplicated dependencies
-        run: pysayme check src --behaviour --dist vagrant-moses numpy --jobs 2
+        run: pysayme check --behaviour --jobs 2
       - name: Run tests
         run: pytest -v -n auto --dist=worksteal --timeout=120 --cov=wav2tapsp --cov-fail-under=85
       - name: Build sdist and wheel
